@@ -54,6 +54,15 @@ public class CourierLoginTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Логин курьера: без пароля")
+    @Description("Если не передать password, запрос возвращает 400")
+    public void loginWithoutPassword() {
+        courierSteps.loginCourier(new CourierLogin(login, ""))
+                .statusCode(400)
+                .body("message", equalTo(INSUFFICIENT_DATA_MESSAGE));
+
+    }
+    @Test
     @DisplayName("Логин курьера: неверный пароль")
     @Description("Если указать неверный пароль, запрос возвращает 404")
     public void loginWithWrongPassword() {
